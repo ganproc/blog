@@ -6,38 +6,57 @@ const posts = await getPosts();
 const latest = posts[0];
 ---
 <Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
-  <section class="hero container">
-    <h1>{SITE_DESCRIPTION}</h1>
-    <div class="actions">
-      {latest ? (
-        <>
-          <a class="btn" href={href(`/posts/${latest.id}/`)}>Read the latest post</a>
-          <a class="btn btn--secondary" href={href('/rss.xml')}>Follow the feed</a>
-        </>
-      ) : (
-        <a class="btn" href={href('/rss.xml')}>Follow the feed</a>
-      )}
-    </div>
-  </section>
-  <section class="index container" aria-labelledby="posts-head">
-    <h2 id="posts-head" class="index__head">Posts</h2>
-    {latest ? (
-      <ol class="rows">
-        {posts.map((post) => (
-          <li class="row">
-            <time class="small" datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-            <div>
-              <h3><a href={href(`/posts/${post.id}/`)}>{post.data.title}</a></h3>
-              <p>{post.data.description}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    ) : (
-      <p class="index__empty">The first post is on its way.</p>
-    )}
-  </section>
+  <main id="top">
+    <section class="hero hero--statement" data-enter aria-labelledby="hero-h">
+      <div class="wrap"><div class="hero-text hero__in">
+        <div>
+          <h1 id="hero-h">{SITE_DESCRIPTION}</h1>
+          <div class="btn-row">
+            {latest ? (
+              <>
+                <a class="btn btn--primary" href={href(`/posts/${latest.id}/`)}>Read the latest post</a>
+                <a class="btn btn--secondary" href={href('/rss.xml')}>Follow the feed</a>
+              </>
+            ) : (
+              <a class="btn btn--primary" href={href('/rss.xml')}>Follow the feed</a>
+            )}
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="section" id="posts" aria-labelledby="posts-h">
+      <div class="wrap">
+        <div class="section-head"><h2 id="posts-h">Posts</h2></div>
+        {latest ? (
+          <ul class="rows">
+            {posts.map((post) => (
+              <li>
+                <a href={href(`/posts/${post.id}/`)}>
+                  <span class="rows__name">{post.data.title}</span>
+                  <time class="rows__value" datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                  <p>{post.data.description}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="posts-empty">The first post is on its way.</p>
+        )}
+      </div>
+    </section>
+  </main>
 </Base>
-<style>
-  .hero h1 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+
+<style is:global>
+  .posts-empty { font-size: var(--ly-h2, 40px); line-height: 1.1; letter-spacing: var(--display-tracking); max-width: 22ch; color: var(--p-ink); }
+  #posts .rows > li { grid-template-columns: minmax(0, 1fr); }
+  #posts .rows a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-1) var(--s-5); align-items: baseline; text-decoration: none; color: inherit; }
+  #posts .rows a p { grid-column: 1; grid-row: 2; color: var(--muted); max-width: 56ch; }
+  #posts .rows a:hover .rows__name { color: var(--action); }
+  @media (max-width: 639px) {
+    #posts .rows a { grid-template-columns: minmax(0, 1fr); }
+    #posts .rows a .rows__value { grid-column: 1; grid-row: 2; text-align: left; white-space: nowrap; }
+    #posts .rows a p { grid-row: 3; }
+  }
 </style>

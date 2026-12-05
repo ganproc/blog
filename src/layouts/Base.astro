@@ -1,6 +1,7 @@
 ---
 import '../styles/style.css';
 import { href, SITE_TITLE } from '../lib';
+import frame from '../assets/night-frame.svg?raw';
 
 interface Props {
   title: string;
@@ -31,6 +32,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Silkscreen:wght@400&display=swap" rel="stylesheet" />
   </head>
   <body>
+    <div class="frame" aria-hidden="true" set:html={frame}></div>
     <a class="skip" href="#main">Skip to content</a>
     <header class="rail">
       <div class="rail__in wrap">

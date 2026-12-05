@@ -6,5 +6,5 @@ export default defineConfig({
   site: 'https://ganproc.github.io',
   base: '/blog',
   trailingSlash: 'always',
-  markdown: { shikiConfig: { theme: 'github-light' } },
+  markdown: { shikiConfig: { theme: 'vesper' } },
 });

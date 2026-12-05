@@ -1,0 +1,22 @@
+[
+  {
+    "check": "copy-fact",
+    "target": "h1#hero-h",
+    "reason": "The h1 is the site's fixed one-line description given by the owner; the brief carries no number, price, date, place, platform or genre, and inventing one would be a false claim on the page."
+  },
+  {
+    "check": "hero-lines",
+    "target": "section.hero h1",
+    "reason": "Same fixed description, 77 characters against this hero's 76-character limit; the owner's copy is final and may not be shortened or reworded for the check."
+  },
+  {
+    "check": "moment-none",
+    "target": "(the page)",
+    "reason": "The moment the deal printed (pinned-chapters) needs three steps of content plus photographs the site does not have; a blog index with one sample post has nothing to mount."
+  },
+  {
+    "check": "no-visual",
+    "target": "section#posts",
+    "reason": "The posts index is a text list by design; the site has no photographs, product UI or icons, and a drawn mock would be invented content on a page whose copy is fixed."
+  }
+]

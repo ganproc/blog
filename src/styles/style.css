@@ -18,8 +18,8 @@
 .nav__brand { font-family: var(--font-display); font-size: var(--text-md); margin-right: var(--space-sm); }
 
 /* hero: banner */
-.hero { min-height: 82svh; display: flex; flex-direction: column; justify-content: center; padding-block: var(--space-xl) var(--space-2xl); }
-.hero h1 { max-width: 12ch; font-size: clamp(3.5rem, 9vw + 1rem, 9rem); }
+.hero { min-height: 77svh; display: flex; flex-direction: column; justify-content: center; padding-block: var(--space-xl) var(--space-2xl); }
+.hero h1 { max-width: 18ch; font-size: clamp(2.5rem, 5.2vw + 0.5rem, 6.25rem); line-height: 1.02; overflow-wrap: break-word; min-width: 0; }
 .hero .lead { margin-top: var(--space-lg); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xl); margin-top: var(--space-xl); }
 .btn { display: inline-flex; padding: var(--space-md) var(--space-xl); border: 0; border-radius: var(--radius-pill); font: 600 var(--text-sm)/1 var(--font-outlier); background: var(--color-accent); color: var(--color-accent-ink); text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }

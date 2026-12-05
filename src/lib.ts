@@ -1,5 +1,9 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
+export const SITE_TITLE = 'ganproc';
+export const SITE_DESCRIPTION =
+  'Technical notes on software engineering, from the database to the interface.';
+
 export type Post = CollectionEntry<'posts'>;
 
 /** Published posts, newest first. Drafts are excluded in every build. */

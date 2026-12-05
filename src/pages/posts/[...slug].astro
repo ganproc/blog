@@ -1,0 +1,31 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts, href, formatDate } from '../../lib';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, pubDate, updatedDate, tags } = post.data;
+---
+<Base title={`${title} | ganproc`} description={description} type="article">
+  <article class="post container">
+    <header class="post__head">
+      <p class="small">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {updatedDate && <span> Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time></span>}
+      </p>
+      <h1>{title}</h1>
+      <p class="lead">{description}</p>
+      {tags.length > 0 && <p class="small">Tagged {tags.join(', ')}</p>}
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <p class="post__back"><a href={href('/')}>Back to all posts</a></p>
+  </article>
+</Base>

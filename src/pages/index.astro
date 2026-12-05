@@ -7,8 +7,7 @@ const latest = posts[0];
 ---
 <Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
   <section class="hero container">
-    <h1>Notes, written in Markdown</h1>
-    <p class="lead">{SITE_DESCRIPTION}</p>
+    <h1>{SITE_DESCRIPTION}</h1>
     <div class="actions">
       {latest ? (
         <>
@@ -39,3 +38,6 @@ const latest = posts[0];
     )}
   </section>
 </Base>
+<style>
+  .hero h1 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+</style>

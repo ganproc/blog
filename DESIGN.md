@@ -44,6 +44,10 @@ One accent. Nothing else in the palette carries hue.
 
 `body::before` is a 22px dot field masked to fade out below the masthead. `body::after` is two radial glows: amber at the top edge, a deeper fall-off at the bottom. Both fixed, both inert. No stripes, no scanlines.
 
+## Frame
+
+`src/assets/night-frame.svg` is the one object in the room: a low-poly sphere, orthographic, 11 latitude bands by 18 longitudes, 87 visible facets, each corner jittered up to 2.5px to fake PS1 vertex snapping. Fill comes from the ground ramp only, `#0c1017` to `#2d3d4f`, quantised to five values by a light from the upper left, with the terminator dithered one level up or down and a 2px checker grain over every facet. It is inlined into the layout so it inherits the page, fixed at the top right at 0.85 opacity, masked by a radial fade, 14px of drift over 64 seconds, gone under reduced motion. It never sits behind a line of body text: the reading column is 46rem centred and the mask ends before it.
+
 ## Motion
 
 One authored moment: `.mast__scan`, a 1px amber line that travels 220px down the masthead once over 900ms. Everything else is a 200ms colour transition on links. `prefers-reduced-motion` disables all of it.

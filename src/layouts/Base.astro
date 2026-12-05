@@ -12,7 +12,7 @@ const year = new Date().getFullYear();
 const a = (p: string) => href(`/assets/${p}`);
 ---
 <!doctype html>
-<html lang="en" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="block" data-motion>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -25,29 +25,59 @@ const a = (p: string) => href(`/assets/${p}`);
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={href('/rss.xml')} />
     <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
-    <meta name="theme-color" content="#ffffff" />
-    <meta name="site-kind" content="other" />
-    <meta name="page-type" content="service" />
+    <meta name="theme-color" content="#fbfaf6" />
+    <meta name="site-kind" content="software" />
+    <meta name="page-type" content="software" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href={a('system.css')} />
     <link rel="stylesheet" href={a('ui/cards.css')} />
     <link rel="stylesheet" href={a('motion/motion.css')} />
     <link rel="stylesheet" href={a('layout/layout.css')} />
     <style is:global>
       :root {
-        --p-bg: #ffffff; --p-surface: #f4f4f4; --p-ink: #111111; --p-muted: #6b6b6b;
-        --p-accent: #1a4be0; --p-accent-ink: #ffffff; --p-action: #1a4be0; --p-action-ink: #ffffff;
-        --p-inv-bg: #111111; --p-inv-surface: #1e1e1e; --p-inv-ink: #ffffff; --p-inv-muted: #9a9a9a;
-        --p-inv-accent: #ffffff; --p-inv-accent-ink: #111111; --p-inv-action: #ffffff; --p-inv-action-ink: #111111;
-        --font-display: "Host Grotesk", system-ui, sans-serif;
-        --font-text: "Host Grotesk", system-ui, sans-serif;
-        --display-weight: 400;
-        --display-tracking: -0.035em;
-        --display-tracking-xl: -0.04em;
+        --p-bg: #fbfaf6; --p-surface: #f2efe6; --p-ink: #14130f; --p-muted: #696864;
+        --p-accent: #e8441a; --p-accent-ink: #ffffff; --p-accent-text: #b8340f; --p-action: #14130f; --p-action-ink: #fbfaf6;
+        --p-inv-bg: #14130f; --p-inv-surface: #21201c; --p-inv-ink: #fbfaf6; --p-inv-muted: #9a9994;
+        --p-inv-accent: #e8441a; --p-inv-accent-ink: #ffffff; --p-inv-action: #e8441a; --p-inv-action-ink: #ffffff;
+        --font-display: "Instrument Sans", system-ui, sans-serif;
+        --font-text: "Instrument Sans", system-ui, sans-serif;
+        --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        --display-weight: 500;
+        --display-tracking: -0.028em;
+        --display-tracking-xl: -0.036em;
+        --display-stretch: 96%;
+        --ly-scale: 1.04;
       }
+      /* the page ground: a ruled sheet under the whole document */
+      body {
+        background-color: var(--p-bg);
+        background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(20, 19, 15, 0.075) 31px 32px);
+        background-attachment: fixed;
+      }
+      /* one label: mono, small, tracked, upper case (the notebook's margin writing) */
+      .label {
+        font-family: var(--font-mono); font-size: 12.5px; font-weight: 400;
+        letter-spacing: 0.06em; text-transform: uppercase; color: var(--p-muted);
+      }
+      .label--ink { color: var(--p-ink); }
+      .label--hot { color: var(--p-accent-text, #b8340f); }
+      /* the bar is the page's top rule; the dot is the one accent it carries */
+      .nav__logo { font: 500 15px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; gap: 0; }
+      .nav__dot { width: 7px; height: 7px; background: var(--p-accent); margin-right: 9px; display: inline-block; }
+      .nav__link { font: 400 12.5px/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+      .nav__link::before, .nav__link[aria-current="page"]::after { background: var(--p-accent); }
       @media (min-width: 1024px) { .nav__links { justify-content: space-between; } }
+      /* bands are the document's rules, not screens: the notebook has no full-screen stages */
+      .band { border-top: 1px solid var(--line); }
+      .band--hot { border-top: 2px solid var(--p-accent); }
+      /* the footer: a ruled colophon, sized by its content */
+      .footer { padding-block: var(--s-8) var(--s-6); }
+      .footer h3 { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p-muted); font-weight: 400; }
+      .footer ul a, .footer__lede { font-size: var(--t-small); }
+      .footer__lede { color: var(--p-ink); max-width: 34ch; margin-top: var(--s-3); }
+      .footer__legal { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; }
     </style>
     <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
     <slot name="head" />
@@ -56,7 +86,7 @@ const a = (p: string) => href(`/assets/${p}`);
     <header class="nav">
       <div class="wrap nav__bar">
         <a class="skip-link" href="#top">Skip to content</a>
-        <a class="nav__logo" href={href('/')}><span class="mark" data-mark="arc" aria-hidden="true"></span>{SITE_TITLE}</a>
+        <a class="nav__logo" href={href('/')}><span class="nav__dot" aria-hidden="true"></span>{SITE_TITLE}</a>
         <nav class="nav__links" aria-label="Main">
           <div class="nav__item"><a class="nav__link" href={href('/#posts')}>Posts</a></div>
           <div class="nav__item"><a class="nav__link" href={href('/rss.xml')}>Feed</a></div>
@@ -67,22 +97,19 @@ const a = (p: string) => href(`/assets/${p}`);
       </div>
     </header>
     <slot />
-    <footer class="footer closing" aria-labelledby="close-h">
+    <footer class="footer">
       <div class="wrap">
-        <div class="closing__cta close--type">
-          <div class="section-head"><h2 id="close-h">Follow the feed</h2></div>
-          <a class="btn btn--primary btn--xl btn--wide" href={href('/rss.xml')}>Follow the feed<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8" /><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg></a>
-        </div>
-        <div class="closing__links">
-          <div class="grid">
-            <div class="span-6 stack-5">
-              <a class="nav__logo" href={href('/')}><span class="mark" data-mark="arc" aria-hidden="true"></span>{SITE_TITLE}</a>
-              <p class="footer__lede">{SITE_DESCRIPTION}</p>
-            </div>
-            <div class="span-6 start-7 footer__col"><h3>Read</h3><ul><li><a href={href('/#posts')}>All posts</a></li><li><a href={href('/rss.xml')}>Feed</a></li></ul></div>
+        <div class="grid">
+          <div class="span-6">
+            <h3>{SITE_TITLE}</h3>
+            <p class="footer__lede">{SITE_DESCRIPTION}</p>
           </div>
-          <div class="footer__legal"><span>&copy; {year} {SITE_TITLE}</span></div>
+          <div class="span-6 start-7">
+            <h3>Read</h3>
+            <ul><li><a href={href('/#posts')}>All posts</a></li><li><a href={href('/rss.xml')}>Feed</a></li></ul>
+          </div>
         </div>
+        <div class="footer__legal"><span>&copy; {year} {SITE_TITLE}</span><span>{href('/rss.xml')}</span></div>
       </div>
     </footer>
     <script is:inline type="module" src={a('system.js')}></script>

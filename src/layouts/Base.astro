@@ -1,0 +1,65 @@
+---
+import '../styles/style.css';
+import { href } from '../lib';
+
+interface Props {
+  title: string;
+  description: string;
+  type?: 'website' | 'article';
+}
+const { title, description, type = 'website' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <link rel="alternate" type="application/rss+xml" title="Feed" href={href('/rss.xml')} />
+    <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Archivo:wght@400;500&family=Archivo+Narrow:wght@600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav-wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="nav__brand" href={href('/')}>ganproc</a>
+        <a href={href('/')}>Posts</a>
+        <a href={href('/rss.xml')}>Feed</a>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="foot">
+      <div class="container foot__grid">
+        <p class="foot__name">ganproc</p>
+        <div>
+          <h2 class="foot__head">Read</h2>
+          <ul>
+            <li><a href={href('/')}>All posts</a></li>
+            <li><a href={href('/rss.xml')}>Feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot__head">Source</h2>
+          <ul>
+            <li><a href="https://github.com/ganproc/blog">Repository</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+<style is:global>
+  html { overflow-x: clip; }
+  body { overflow-x: clip; }
+</style>

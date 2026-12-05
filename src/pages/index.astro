@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts, href, formatDate } from '../lib';
+
+const posts = await getPosts();
+---
+<Base title="ganproc" description="Short technical posts, each one a Markdown file in the repository.">
+  <section class="hero container">
+    <h1>Notes, written in Markdown</h1>
+    <p class="lead">Short technical posts. Each one is a file in the repository.</p>
+    {posts[0] && (
+      <div class="actions">
+        <a class="btn" href={href(`/posts/${posts[0].id}/`)}>Read the latest post</a>
+        <a class="btn btn--secondary" href={href('/rss.xml')}>Follow the feed</a>
+      </div>
+    )}
+  </section>
+  <section class="index container" aria-labelledby="posts-head">
+    <h2 id="posts-head" class="index__head">Posts</h2>
+    {posts.length === 0 ? (
+      <p>No posts yet. Add a file to <code>src/content/posts</code>.</p>
+    ) : (
+      <ol class="rows">
+        {posts.map((post) => (
+          <li class="row">
+            <time class="small" datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+            <div>
+              <h3><a href={href(`/posts/${post.id}/`)}>{post.data.title}</a></h3>
+              <p>{post.data.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    )}
+  </section>
+</Base>

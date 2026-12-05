@@ -1,12 +1,12 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { getPosts, href } from '../lib';
+import { getPosts, href, SITE_TITLE, SITE_DESCRIPTION } from '../lib';
 
 export async function GET(context: APIContext) {
   const posts = await getPosts();
   return rss({
-    title: 'ganproc',
-    description: 'Short technical posts, each one a Markdown file in the repository.',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     site: context.site!,
     items: posts.map((post) => ({
       title: post.data.title,

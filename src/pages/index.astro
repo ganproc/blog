@@ -6,38 +6,32 @@ const posts = await getPosts();
 const latest = posts[0];
 ---
 <Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
-  <section class="hero container">
-    <h1>{SITE_DESCRIPTION}</h1>
-    <div class="actions">
-      {latest ? (
-        <>
-          <a class="btn" href={href(`/posts/${latest.id}/`)}>Read the latest post</a>
-          <a class="btn btn--secondary" href={href('/rss.xml')}>Follow the feed</a>
-        </>
-      ) : (
-        <a class="btn" href={href('/rss.xml')}>Follow the feed</a>
-      )}
+  <section class="mast">
+    <span class="mast__scan" aria-hidden="true"></span>
+    <div class="wrap">
+      <h1 class="mast__h">{SITE_DESCRIPTION}</h1>
+      <p class="mast__act">
+        <a class="feed" href={href('/rss.xml')}>Follow the feed</a>
+      </p>
     </div>
   </section>
-  <section class="index container" aria-labelledby="posts-head">
-    <h2 id="posts-head" class="index__head">Posts</h2>
+  <div class="dither" aria-hidden="true"></div>
+  <section class="notes wrap" aria-labelledby="posts-head">
+    <h2 id="posts-head" class="notes__h">Posts</h2>
     {latest ? (
       <ol class="rows">
         {posts.map((post) => (
           <li class="row">
-            <time class="small" datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-            <div>
-              <h3><a href={href(`/posts/${post.id}/`)}>{post.data.title}</a></h3>
-              <p>{post.data.description}</p>
-            </div>
+            <a class="row__link" href={href(`/posts/${post.id}/`)}>
+              <time class="row__date" datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+              <h3 class="row__title">{post.data.title}</h3>
+              <p class="row__desc">{post.data.description}</p>
+            </a>
           </li>
         ))}
       </ol>
     ) : (
-      <p class="index__empty">The first post is on its way.</p>
+      <p class="notes__empty">The first post is on its way.</p>
     )}
   </section>
 </Base>
-<style>
-  .hero h1 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
-</style>

@@ -67,7 +67,7 @@ src/lib.ts                 post query, base-path helper, date format
 
 ## Empty state
 
-The repository ships with no posts. Until the first one is added:
+This branch ships one sample post, `src/content/posts/idempotency-keys.md`, so the post page has real content to design against. The empty state below is the state of `main`, and the code path is still there and still correct.
 
 - The index shows the hero with a single action, "Follow the feed", and under the Posts heading one statement set at display size, "The first post is on its way.". There is no list panel and no link to a post.
 - The "Read the latest post" action appears with the first post and links to the newest one.
@@ -97,33 +97,31 @@ Set `site` to the domain in `astro.config.mjs`, remove `base`, and add the domai
 
 ## Design
 
-The visual layer was produced with [Hallmark](https://github.com/Nutlope/hallmark) (`skills/hallmark`, cloned at build time, not vendored here).
+The visual layer on this branch was produced with [Impeccable](https://github.com/pbakaus/impeccable) 4.13.1 (cloned at build time, not vendored here). It replaces the Hallmark/Solstice theme on `main`.
 
-- Theme: Solstice, dealt 3 of 3 for the prompt "a quiet personal engineering blog of markdown articles, readable long-form text" (genre editorial). Cream paper, warm brown ink, Yeseva One for headings, Archivo for text, Archivo Narrow for dates, one vermilion accent, square surfaces with hard shadows. Chosen over Formwork (Oswald capitals, too loud for reading) and Riso (two-colour print, too busy).
-- Shape from `theme.mjs draw`: Index-First, banner hero, floating pill nav, index-column footer. The job `read` is not one Hallmark knows, so the draw fell back to `listen`.
-- `tokens.css` and `base.css` come from `theme.mjs scaffold solstice`. One token, `--font-mono`, was added for code blocks. The first line of `style.css` is the Hallmark stamp.
-- Code blocks use Shiki's `github-light` theme so they sit on the cream paper.
+Direction, from the brief: a calm night room for reading, monospace and pixel-inspired, PS1-era restraint without game furniture. Minimal, uncluttered, the articles first.
 
-### Lint results
+- **Palette** (`src/styles/tokens.css`): ground `#0a0c11`, raised `#0d1117`, body ink `#c8ccd4`, headings `#e9ecf2`, dim metadata `#868f9c`, one amber accent `#e8a44c` used only for live things: the feed link, link hovers, list markers, the scan line. No second hue.
+- **Type**: IBM Plex Mono for every line that gets read, including headings. Silkscreen, a pixel face, only where it is small and structural: the wordmark, the Posts label, the article crumb in the rail. Body is 17px at 1.78, measure 64ch, article column 46rem.
+- **Ground**: a fixed dot field plus two radial glows, amber at the top and a deeper fall-off at the bottom. Inert, no layout cost. The first build also carried a scanline overlay; the detector flagged repeating-gradient stripes, so it went and the vignette does that work now.
+- **One authored moment**: a 900ms line scan across the masthead on load. `prefers-reduced-motion` turns it off, along with every other transition.
+- **Wayfinding**: the rail carries the article title in pixel type on post pages, truncated with the full title in `title`. It is hidden under 720px, where the page has no room for it.
+- **Code**: Shiki `vesper`, changed from `github-light` in `astro.config.mjs` so code sits in the dark instead of on a white card. Inline code and blocks sit on `--ground-2`/`--ground-3` with a full hairline border, no side bar.
+- **Index**: masthead (the description as the h1), the feed link, a 4px dither band, then the Posts heading and the rows: date, title, description, one hairline between rows, no cards.
+- **Post page**: meta line, title, lede, then the reading column with hairline rules above each h2.
 
-`sloplint.mjs src --genre editorial --render --url <preview>` on the built site.
+`PRODUCT.md` and `DESIGN.md` at the root are the skill's context files, written for this project: product truth and the visual system as built.
 
-First run, 1 FAIL and 4 REFLEX:
+### Checks
 
-- FAIL 34: no `overflow-x: clip` on `html` and `body`. Fixed with a global style in `Base.astro`.
-- REFLEX 26b: no `:active` styling. Added to links and buttons.
-- REFLEX 44c: hero ended at 539px of a 900px screen. Hero set to `min-height: 82svh`.
-- REFLEX 77: the Posts section was a thin, full-width block. The list now sits in one ruled, hard-shadowed well.
-- REFLEX 78: section heads at 25px under an 84px hero head. The Posts head now uses `--text-section`.
+`impeccable context` and `concept-seed` ran from the project folder; `detect` ran against the built site served at `/blog/`.
 
-Later rounds:
+Detector, first build: 2 findings on the index and 2 on the post.
 
-- FAIL 6a: hero height in `vh`. Changed to `svh`.
-- FAIL 58: the hero had three text blocks before its actions. The actions wrapper was a `p`, now a `div`.
-- REFLEX 44a and 79: hero content off centre, with 160px or more of empty space beneath it. Resolved by tuning hero height and padding, then adding two actions (read the latest post, follow the feed) so the hero is filled by its content and not by copy.
+- `blinking-cursor` (warning): the fake caret after the feed link. Removed. A blinking cursor that simulates typing where no input exists is the tell it names.
+- `repeating-stripes-gradient` (advisory): the scanline overlay on `body`. Replaced with the two radial glows.
+- `straggler` (advisory): a list item in the sample post ended on one word. Fixed with `text-wrap: pretty` on lists rather than by editing the post.
 
-Final state for the index (checked again after the starter posts were removed, empty state): 0 FAIL, 0 REFLEX, 1 WARN. The WARN (77, three sections) targets landing pages and was dismissed: a blog index has a hero, a list and a footer.
+Final: 0 findings on the index and on the post at 1440x900 and at 390x844, and 0 on `src/`.
 
-Post pages were linted with `--scope app`. The default page scope applies landing page gates, FAIL 58 (about 80 words per screen) and the hero-text rule, which fail on any article because an article is prose. Under `--scope app` the post page is clean: 0 FAIL, 0 REFLEX, 0 WARN. This is a scope choice, not a pass of the landing rules.
-
-Not run: the fresh-context finish review that `SKILL.md` step 7.3 asks for.
+Not run: `live` mode (needs a polling agent session), the decision page (`serve-question`, no one to answer it here), and the fresh-context reviewer the critique playbook delegates to. The critique was run in the same context that built the page, which is a weaker check than the skill intends.

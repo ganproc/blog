@@ -1,6 +1,6 @@
 ---
 import '../styles/style.css';
-import { href } from '../lib';
+import { href, SITE_TITLE } from '../lib';
 
 interface Props {
   title: string;
@@ -31,7 +31,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <a class="skip" href="#main">Skip to content</a>
     <header class="nav-wrap">
       <nav class="nav" aria-label="Main">
-        <a class="nav__brand" href={href('/')}>ganproc</a>
+        <a class="nav__brand" href={href('/')}>{SITE_TITLE}</a>
         <a href={href('/')}>Posts</a>
         <a href={href('/rss.xml')}>Feed</a>
       </nav>
@@ -41,18 +41,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </main>
     <footer class="foot">
       <div class="container foot__grid">
-        <p class="foot__name">ganproc</p>
+        <p class="foot__name">{SITE_TITLE}</p>
         <div>
           <h2 class="foot__head">Read</h2>
           <ul>
             <li><a href={href('/')}>All posts</a></li>
             <li><a href={href('/rss.xml')}>Feed</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="foot__head">Source</h2>
-          <ul>
-            <li><a href="https://github.com/ganproc/blog">Repository</a></li>
           </ul>
         </div>
       </div>

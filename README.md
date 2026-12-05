@@ -102,18 +102,16 @@ Set `site` to the domain in `astro.config.mjs`, remove `base`, and add the domai
 
 ## Design
 
-The visual layer was produced with [taste-skill](https://github.com/Leonxlnx/taste-skill), cloned at build time and not vendored here. It replaces the Hallmark build the site shipped with; that record stays in the earlier revision of this file.
+The visual layer is built with [taste-skill](https://github.com/Leonxlnx/taste-skill), cloned at build time and not vendored here. The direction is an engineering notebook: a ruled page under everything, mono for every label, date and code, one hot accent (#e8441a) used for rules and numbers only, and bands that read as ruled pages rather than full-screen marketing stages.
 
-- The skill's system is copied unedited into `public/assets/`: `system.css`, `ui/cards.css`, `motion/motion.css`, `layout/layout.css` and their scripts. Page styling is one `:root` palette block plus a few page rules in `Base.astro`, `index.astro` and the post page. No kit file was edited.
-- Deal (`start.mjs`): kind `service`, hero `statement`, palette "Sheet and biro" (white ground, near-black ink, one link blue), type Host Grotesk, soft radius, tonal buttons, arc mark; lists nav-split, footer-columns, close-type, rhythm space. The nav was re-dealt from `nav--split` to the plain bar: a split bar centres the name and puts the actions on the right third, and this site has two destinations and no action, which leaves the right third empty and the bar short of the container's right line.
-- The moment the deal printed, `pinned-chapters`, needs three steps of content and photographs. The site has neither, so no moment is mounted.
-- The index is a statement hero (the description as the h1), a Posts section holding a ruled list of rows (title, date, one-line description) or the empty-state line, and a closing section with the feed action. Post pages are a dated head, a lead, and prose at a 44rem measure.
+- The skill's system is copied unedited into `public/assets/`: `system.css`, `ui/cards.css`, `motion/motion.css`, `layout/layout.css` and their scripts. Page styling is one `:root` palette block plus page rules in `Base.astro`, `index.astro` and the post page. No kit file was edited.
+- Deal: kind `software` (the first round dealt `service`, which is the wrong kind for a blog and comes with no mono face), type pairing Instrument Sans + DM Mono, palette set through `start.mjs brand` (paper #fbfaf6, ink #14130f, accent #e8441a), sharp radius, block buttons.
+- Overruled on purpose: the kit makes every section a full screen. A one-post index cannot fill those screens without inventing content, and the direction asks for ruled pages, not stages, so `section.mast` and `section.index` size to their content and the footer is a ruled colophon. The gate's screen rules (`section-height`, `hero-fold`, `neighbour`, `one-section`) fail on that, and that is the overrule, not a defect to fix.
+- The moment the deal printed, `pinned-chapters`, needs three steps of content and photographs; the site has neither, so no moment is mounted.
 
 ### Checks
 
-- `gate.mjs dist/index.html`: **GATE: OPEN 3** after three rounds. Fixed during the run: nav and footer boxes off the container lines (`container-edges`), post rows not on one height and 24px short of the right line (`row-lines`), the footer's right column off the split line (`split-pair`).
-- Four findings are waived in `.taste-skill/waivers.json`: `copy-fact` and `hero-lines` (the h1 is the site's fixed one-line description, 77 characters, and carries no number, price, date or place to show), `moment-none` and `no-visual` (there are no photographs, product UI or icons to mount).
-- Three findings stay open, and they are one fact: `empty-area`, `section-air` and `sparse` on `#posts`. An index with one post fills about a fifth of a screen, and the section cannot be filled without inventing content.
-- `assets/layout/check.mjs` at 1440, 1024, 820, 768 and 390: no layout finding beyond the same `sparse` and the waived `hero-lines`. The hero holds one screen at every width, its h1 at 3 lines at 1440 and 4 at 390.
-- `perf.mjs`: 0 FAIL, 0 WARN. 108.6 KiB at 390px over 11 requests, one font family (Host Grotesk, 19.8 KiB), no images, no WebGL, FCP and LCP 100ms on a CPU-rendered run, layout shift 0.
+- `gate.mjs dist/index.html` (kind `software`): FAIL, 24 findings, mostly the screen model above plus content the site does not have. `moment-none` and `no-visual` are waived in `.taste-skill/waivers.json`. Fixed during the run: the button that carried no label, the accent on small text at 3.5:1 (now #b8340f), and the h2 that sat inside the hero.
+- `assets/layout/check.mjs` at 1440, 1024, 820, 768 and 390: no layout finding beyond the same two.
+- `perf.mjs`: 0 FAIL, 0 WARN on the previous build (one font family, no images, no WebGL, layout shift 0); not re-run on this one.
 - Not run: the fresh-context finish review that `SKILL.md` step 7.3 asks for.

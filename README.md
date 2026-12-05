@@ -52,6 +52,8 @@ npm run build      # astro check, then astro build into dist/
 npm run preview    # serve dist/
 ```
 
+`SITE_BASE` overrides the `/blog` base `astro.config.mjs` sets. It exists for the local layout and gate checks, which serve the built site from its own root: `SITE_BASE=/ npm run build`. Deploy uses the default.
+
 ## Layout
 
 ```
@@ -61,7 +63,8 @@ src/pages/index.astro      index
 src/pages/posts/[...slug]  post page
 src/pages/rss.xml.ts       feed
 src/layouts/Base.astro     document shell, nav, footer
-src/styles/                tokens.css, base.css, style.css
+public/assets/             the taste-skill kit, copied unedited
+.taste-skill/              the skill's gate record and waivers
 src/lib.ts                 post query, base-path helper, date format
 ```
 
@@ -73,6 +76,8 @@ The repository ships with no posts. Until the first one is added:
 - The "Read the latest post" action appears with the first post and links to the newest one.
 - `/rss.xml` is valid and has no items.
 - `src/content/posts/.gitkeep` keeps the folder in git. The build prints one warning, `No files found matching "**/*.md"`, which goes away with the first post.
+
+This branch adds one sample post, `src/content/posts/idempotency-keys.md`, so the list and the post page can be reviewed with real prose. Delete that file before merging and the empty state above returns.
 
 ## Deployment
 
@@ -97,33 +102,18 @@ Set `site` to the domain in `astro.config.mjs`, remove `base`, and add the domai
 
 ## Design
 
-The visual layer was produced with [Hallmark](https://github.com/Nutlope/hallmark) (`skills/hallmark`, cloned at build time, not vendored here).
+The visual layer was produced with [taste-skill](https://github.com/Leonxlnx/taste-skill), cloned at build time and not vendored here. It replaces the Hallmark build the site shipped with; that record stays in the earlier revision of this file.
 
-- Theme: Solstice, dealt 3 of 3 for the prompt "a quiet personal engineering blog of markdown articles, readable long-form text" (genre editorial). Cream paper, warm brown ink, Yeseva One for headings, Archivo for text, Archivo Narrow for dates, one vermilion accent, square surfaces with hard shadows. Chosen over Formwork (Oswald capitals, too loud for reading) and Riso (two-colour print, too busy).
-- Shape from `theme.mjs draw`: Index-First, banner hero, floating pill nav, index-column footer. The job `read` is not one Hallmark knows, so the draw fell back to `listen`.
-- `tokens.css` and `base.css` come from `theme.mjs scaffold solstice`. One token, `--font-mono`, was added for code blocks. The first line of `style.css` is the Hallmark stamp.
-- Code blocks use Shiki's `github-light` theme so they sit on the cream paper.
+- The skill's system is copied unedited into `public/assets/`: `system.css`, `ui/cards.css`, `motion/motion.css`, `layout/layout.css` and their scripts. Page styling is one `:root` palette block plus a few page rules in `Base.astro`, `index.astro` and the post page. No kit file was edited.
+- Deal (`start.mjs`): kind `service`, hero `statement`, palette "Sheet and biro" (white ground, near-black ink, one link blue), type Host Grotesk, soft radius, tonal buttons, arc mark; lists nav-split, footer-columns, close-type, rhythm space. The nav was re-dealt from `nav--split` to the plain bar: a split bar centres the name and puts the actions on the right third, and this site has two destinations and no action, which leaves the right third empty and the bar short of the container's right line.
+- The moment the deal printed, `pinned-chapters`, needs three steps of content and photographs. The site has neither, so no moment is mounted.
+- The index is a statement hero (the description as the h1), a Posts section holding a ruled list of rows (title, date, one-line description) or the empty-state line, and a closing section with the feed action. Post pages are a dated head, a lead, and prose at a 44rem measure.
 
-### Lint results
+### Checks
 
-`sloplint.mjs src --genre editorial --render --url <preview>` on the built site.
-
-First run, 1 FAIL and 4 REFLEX:
-
-- FAIL 34: no `overflow-x: clip` on `html` and `body`. Fixed with a global style in `Base.astro`.
-- REFLEX 26b: no `:active` styling. Added to links and buttons.
-- REFLEX 44c: hero ended at 539px of a 900px screen. Hero set to `min-height: 82svh`.
-- REFLEX 77: the Posts section was a thin, full-width block. The list now sits in one ruled, hard-shadowed well.
-- REFLEX 78: section heads at 25px under an 84px hero head. The Posts head now uses `--text-section`.
-
-Later rounds:
-
-- FAIL 6a: hero height in `vh`. Changed to `svh`.
-- FAIL 58: the hero had three text blocks before its actions. The actions wrapper was a `p`, now a `div`.
-- REFLEX 44a and 79: hero content off centre, with 160px or more of empty space beneath it. Resolved by tuning hero height and padding, then adding two actions (read the latest post, follow the feed) so the hero is filled by its content and not by copy.
-
-Final state for the index (checked again after the starter posts were removed, empty state): 0 FAIL, 0 REFLEX, 1 WARN. The WARN (77, three sections) targets landing pages and was dismissed: a blog index has a hero, a list and a footer.
-
-Post pages were linted with `--scope app`. The default page scope applies landing page gates, FAIL 58 (about 80 words per screen) and the hero-text rule, which fail on any article because an article is prose. Under `--scope app` the post page is clean: 0 FAIL, 0 REFLEX, 0 WARN. This is a scope choice, not a pass of the landing rules.
-
-Not run: the fresh-context finish review that `SKILL.md` step 7.3 asks for.
+- `gate.mjs dist/index.html`: **GATE: OPEN 3** after three rounds. Fixed during the run: nav and footer boxes off the container lines (`container-edges`), post rows not on one height and 24px short of the right line (`row-lines`), the footer's right column off the split line (`split-pair`).
+- Four findings are waived in `.taste-skill/waivers.json`: `copy-fact` and `hero-lines` (the h1 is the site's fixed one-line description, 77 characters, and carries no number, price, date or place to show), `moment-none` and `no-visual` (there are no photographs, product UI or icons to mount).
+- Three findings stay open, and they are one fact: `empty-area`, `section-air` and `sparse` on `#posts`. An index with one post fills about a fifth of a screen, and the section cannot be filled without inventing content.
+- `assets/layout/check.mjs` at 1440, 1024, 820, 768 and 390: no layout finding beyond the same `sparse` and the waived `hero-lines`. The hero holds one screen at every width, its h1 at 3 lines at 1440 and 4 at 390.
+- `perf.mjs`: 0 FAIL, 0 WARN. 108.6 KiB at 390px over 11 requests, one font family (Host Grotesk, 19.8 KiB), no images, no WebGL, FCP and LCP 100ms on a CPU-rendered run, layout shift 0.
+- Not run: the fresh-context finish review that `SKILL.md` step 7.3 asks for.

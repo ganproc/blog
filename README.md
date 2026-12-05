@@ -2,6 +2,8 @@
 
 A Markdown blog built with Astro and published to GitHub Pages. Posts are `.md` files in the repository.
 
+Site title: `ganproc`. Description: "Technical notes on software engineering, from the database to the interface." Both are constants in `src/lib.ts` and feed the header, the meta description, the hero line and the RSS feed.
+
 ## Specification
 
 | Concern | Choice |
@@ -63,6 +65,15 @@ src/styles/                tokens.css, base.css, style.css
 src/lib.ts                 post query, base-path helper, date format
 ```
 
+## Empty state
+
+The repository ships with no posts. Until the first one is added:
+
+- The index shows the hero with a single action, "Follow the feed", and under the Posts heading one statement set at display size, "The first post is on its way.". There is no list panel and no link to a post.
+- The "Read the latest post" action appears with the first post and links to the newest one.
+- `/rss.xml` is valid and has no items.
+- `src/content/posts/.gitkeep` keeps the folder in git. The build prints one warning, `No files found matching "**/*.md"`, which goes away with the first post.
+
 ## Deployment
 
 The workflow runs on `workflow_dispatch` only. Pushing to `main` does not build or deploy anything.
@@ -111,7 +122,7 @@ Later rounds:
 - FAIL 58: the hero had three text blocks before its actions. The actions wrapper was a `p`, now a `div`.
 - REFLEX 44a and 79: hero content off centre, with 160px or more of empty space beneath it. Resolved by tuning hero height and padding, then adding two actions (read the latest post, follow the feed) so the hero is filled by its content and not by copy.
 
-Final state for the index: 0 FAIL, 0 REFLEX, 1 WARN. The WARN (77, three sections) targets landing pages and was dismissed: a blog index has a hero, a list and a footer.
+Final state for the index (checked again after the starter posts were removed, empty state): 0 FAIL, 0 REFLEX, 1 WARN. The WARN (77, three sections) targets landing pages and was dismissed: a blog index has a hero, a list and a footer.
 
 Post pages were linted with `--scope app`. The default page scope applies landing page gates, FAIL 58 (about 80 words per screen) and the hero-text rule, which fail on any article because an article is prose. Under `--scope app` the post page is clean: 0 FAIL, 0 REFLEX, 0 WARN. This is a scope choice, not a pass of the landing rules.
 

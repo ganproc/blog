@@ -66,7 +66,27 @@ img, svg, video { display: block; max-width: 100%; height: auto; }
 .rail nav a { color: var(--ink-dim); text-decoration: none; }
 .rail nav a:hover { color: var(--accent); }
 
-main { position: relative; z-index: 0; }
+main { position: relative; z-index: 1; }
+
+/* The frame: one low-poly, dithered object in the dark, well behind the words. */
+.frame {
+  position: fixed;
+  top: -16vh;
+  right: -13vw;
+  width: min(76vw, 780px);
+  aspect-ratio: 1;
+  z-index: 0;
+  opacity: 0.85;
+  pointer-events: none;
+  mask-image: radial-gradient(closest-side, #000 52%, transparent 94%);
+  animation: drift 64s ease-in-out infinite alternate;
+}
+.frame svg { width: 100%; height: 100%; display: block; }
+@keyframes drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 14px, 0); } }
+
+@media (max-width: 720px) {
+  .frame { top: -19vh; right: -44vw; width: 116vw; opacity: 0.45; }
+}
 
 .foot { margin-top: 96px; border-top: 1px solid var(--rule-soft); padding-block: 28px 48px; font-size: var(--text-sm); color: var(--ink-dim); }
 .foot__in { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; }

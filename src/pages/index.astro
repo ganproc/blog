@@ -48,41 +48,11 @@ const countLabel = count === 0 ? 'No posts yet' : `${String(count).padStart(2, '
 </Base>
 
 <style is:global>
-  .mast__top { padding-bottom: var(--s-4); border-bottom: 2px solid var(--p-accent); }
-  .mast h1 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking-xl); font-stretch: var(--display-stretch);
-    font-size: clamp(40px, 5vw + 12px, 92px); line-height: 1.02; margin-top: var(--s-7); max-width: 20ch; text-wrap: balance; overflow-wrap: break-word; }
-  .mast__meta { margin-top: var(--s-7); padding-top: var(--s-4); border-top: 1px solid var(--line); }
-  .feed-link { color: var(--p-ink); border-bottom: 1px solid var(--p-ink); padding-bottom: 2px; }
-  .feed-link:hover { color: var(--p-accent); border-color: var(--p-accent); }
-  .mast__meta a { color: var(--p-ink); }
-  .index h2 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -0.02em; font-size: clamp(22px, 1.2vw + 14px, 28px); }
-  .index__head, .rows a, .rows__empty { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; gap: var(--s-1) var(--s-5); align-items: center; }
-  .index__head { padding: var(--s-4) 0 var(--s-3); border-bottom: 1px solid var(--line-strong); }
-  .index__head span:last-child { text-align: right; }
-  .rows { border-bottom: 1px solid var(--line); }
-  .rows > li { border-bottom: 1px solid var(--line); }
-  .rows > li:last-child { border-bottom: 0; }
-  .rows a { padding: var(--s-5) 0; text-decoration: none; color: inherit; }
-  .rows a > * { display: flex; align-items: center; min-height: 30px; }
-  .rows__num { grid-column: 1; grid-row: 1; }
-  .rows__name { grid-column: 2; grid-row: 1; font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; font-size: clamp(19px, 0.8vw + 15px, 24px); }
-  .rows__value { grid-column: 3; grid-row: 1; justify-content: flex-end; text-align: right; }
-  .rows a p { grid-column: 2; grid-row: 2; color: var(--p-muted); font-size: var(--t-small); max-width: 62ch; align-items: flex-start; }
-  .rows a:hover .rows__name, .rows a:focus-visible .rows__name { color: var(--p-accent); }
-  .rows__empty { padding: var(--s-5) 0; border-bottom: 1px solid var(--line); }
-  .rows__empty .rows__name { font-family: var(--font-display); font-size: clamp(21px, 1vw + 15px, 28px); font-weight: 500; letter-spacing: -0.02em; }
-  @media (max-width: 639px) {
-    .index__head { display: none; }
-    .rows a, .rows__empty { grid-template-columns: 2.5rem minmax(0, 1fr); }
-    .rows__name { grid-column: 2; }
-    .rows__value { grid-column: 2; grid-row: 2; justify-content: flex-start; }
-    .rows a p { grid-column: 2; grid-row: 3; }
-  }
-</style>
-
-<style is:global>
   main > section.mast { height: auto; padding: calc(var(--nav, 72px) + var(--s-8)) 0 var(--s-9); }
   main > section.index { height: auto; padding: 0 0 var(--s-9); }
+  main > section.mast, main > section.index { height: auto !important; min-height: 0 !important; }
+  .feed-link { color: var(--p-ink); border-bottom: 1px solid var(--p-ink); padding-bottom: 2px; }
+  .feed-link:hover { color: var(--p-accent); border-color: var(--p-accent); }
   .mast__top { padding-bottom: var(--s-3); border-bottom: 2px solid var(--p-accent); }
   .mast h1 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking-xl); font-stretch: var(--display-stretch);
     font-size: clamp(34px, 3.6vw + 14px, 62px); line-height: 1.05; margin-top: var(--s-7); max-width: 22ch; text-wrap: balance; overflow-wrap: break-word; }
@@ -110,7 +80,7 @@ const countLabel = count === 0 ? 'No posts yet' : `${String(count).padStart(2, '
     .index__head { display: none; }
     .rows a, .rows__empty { grid-template-columns: 2.5rem minmax(0, 1fr); }
     .rows__name { grid-column: 2; }
-    .rows__value { grid-column: 2; grid-row: 2; justify-content: flex-start; }
+    .rows__value { grid-column: 2; grid-row: 2; justify-content: flex-start; white-space: nowrap; }
     .rows a p { grid-column: 2; grid-row: 3; }
   }
 </style>
